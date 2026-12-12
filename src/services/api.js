@@ -1,32 +1,30 @@
 import axios from 'axios';
-import { Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { FALLBACK_IMAGE } from '../constants/theme';
 
 const API_OVERRIDE_KEY = 'dztech_api_url_override';
 export const TOKEN_STORAGE_KEY = 'dztech_jwt_token';
 
+const HOSTED_API_URL = 'https://tp-3-build-an-e-commerce-backend.onrender.com';
+
 /**
  * Resolve default API base URL:
- * 1. EXPO_PUBLIC_API_URL from .env (hosted Render/Railway URL or LAN IP)
- * 2. Platform-aware localhost fallback for local development
+ * 1. EXPO_PUBLIC_API_URL from .env (hosted Render URL or local LAN IP)
+ * 2. Live hosted Render backend fallback so the app works out of the box
  */
 export const getDefaultApiUrl = () => {
   const envUrl = process.env.EXPO_PUBLIC_API_URL;
   if (envUrl && envUrl.trim()) {
     return envUrl.trim().replace(/\/+$/, '');
   }
-  if (Platform.OS === 'android') {
-    return 'http://10.0.2.2:3000';
-  }
-  return 'http://localhost:3000';
+  return HOSTED_API_URL;
 };
 
 let currentBaseUrl = getDefaultApiUrl();
 
 const apiClient = axios.create({
   baseURL: currentBaseUrl,
-  timeout: 12000,
+  timeout: 45000, // Allow time for Render free-tier cold start wake-up
   headers: {
     'Content-Type': 'application/json',
   },
