@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import {
   View,
   Text,
-  TextInput,
   TouchableOpacity,
   ScrollView,
   StyleSheet,
@@ -12,46 +11,10 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS } from '../constants/theme';
 import { useAuth } from '../context/AuthContext';
-import {
-  checkHealth,
-  getApiBaseUrl,
-  setApiBaseUrl,
-} from '../services/api';
 
 export default function ProfileScreen({ navigation }) {
   const { user, isAuthenticated, logout, verifySession } = useAuth();
-  const [apiInput, setApiInput] = useState(getApiBaseUrl());
-  const [checkingHealth, setCheckingHealth] = useState(false);
   const [verifyingJwt, setVerifyingJwt] = useState(false);
-  const [healthStatus, setHealthStatus] = useState(null);
-
-  const handleSaveApiUrl = async () => {
-    const saved = await setApiBaseUrl(apiInput);
-    setApiInput(saved);
-    setHealthStatus(null);
-    Alert.alert('URL enregistrée', `Backend défini sur :\n${saved}`);
-  };
-
-  const handleTestConnection = async () => {
-    setCheckingHealth(true);
-    setHealthStatus(null);
-    const start = Date.now();
-    try {
-      const res = await checkHealth();
-      const ms = Date.now() - start;
-      setHealthStatus({
-        ok: true,
-        text: `Connecté (${ms}ms) : ${res.message}`,
-      });
-    } catch (err) {
-      setHealthStatus({
-        ok: false,
-        text: err.message,
-      });
-    } finally {
-      setCheckingHealth(false);
-    }
-  };
 
   const handleVerifyJwt = async () => {
     setVerifyingJwt(true);
@@ -133,59 +96,6 @@ export default function ProfileScreen({ navigation }) {
             </TouchableOpacity>
           </View>
         )}
-      </View>
-
-      {/* Backend API Configuration Card */}
-      <View style={styles.card}>
-        <Text style={styles.sectionTitle}>Configuration du Backend (TP 3)</Text>
-        <Text style={styles.sectionHint}>
-          Entrez l&apos;URL de votre backend hébergé (Render/Railway) ou l&apos;IP Wi-Fi locale de votre PC (ex: http://192.168.1.15:3000).
-        </Text>
-
-        <TextInput
-          style={styles.urlInput}
-          value={apiInput}
-          onChangeText={setApiInput}
-          placeholder="https://votre-backend.onrender.com"
-          autoCapitalize="none"
-          autoCorrect={false}
-          placeholderTextColor={COLORS.textDim}
-        />
-
-        <View style={styles.rowBtns}>
-          <TouchableOpacity style={styles.saveUrlBtn} onPress={handleSaveApiUrl}>
-            <Text style={styles.saveUrlText}>Enregistrer URL</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.testUrlBtn}
-            onPress={handleTestConnection}
-            disabled={checkingHealth}
-          >
-            {checkingHealth ? (
-              <ActivityIndicator size="small" color="#ffffff" />
-            ) : (
-              <Text style={styles.testUrlText}>Tester /api/health</Text>
-            )}
-          </TouchableOpacity>
-        </View>
-
-        {healthStatus ? (
-          <View
-            style={[
-              styles.healthResult,
-              healthStatus.ok ? styles.healthOk : styles.healthFail,
-            ]}
-          >
-            <Text
-              style={[
-                styles.healthText,
-                healthStatus.ok ? styles.healthOkText : styles.healthFailText,
-              ]}
-            >
-              {healthStatus.text}
-            </Text>
-          </View>
-        ) : null}
       </View>
 
       <Text style={styles.footerMeta}>
@@ -315,79 +225,6 @@ const styles = StyleSheet.create({
     marginTop: 6,
     marginBottom: 16,
     lineHeight: 19,
-  },
-  sectionTitle: {
-    fontSize: 15,
-    fontWeight: '800',
-    color: COLORS.textMain,
-    marginBottom: 4,
-  },
-  sectionHint: {
-    fontSize: 12,
-    color: COLORS.textMuted,
-    lineHeight: 18,
-    marginBottom: 12,
-  },
-  urlInput: {
-    backgroundColor: COLORS.bgPage,
-    borderWidth: 1,
-    borderColor: COLORS.borderInput,
-    borderRadius: 10,
-    paddingHorizontal: 12,
-    height: 44,
-    fontSize: 13,
-    color: COLORS.textMain,
-    marginBottom: 10,
-  },
-  rowBtns: {
-    flexDirection: 'row',
-    gap: 10,
-  },
-  saveUrlBtn: {
-    flex: 1,
-    paddingVertical: 11,
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: COLORS.primary,
-    alignItems: 'center',
-  },
-  saveUrlText: {
-    color: COLORS.primary,
-    fontWeight: '700',
-    fontSize: 13,
-  },
-  testUrlBtn: {
-    flex: 1,
-    paddingVertical: 11,
-    borderRadius: 10,
-    backgroundColor: COLORS.primary,
-    alignItems: 'center',
-  },
-  testUrlText: {
-    color: '#ffffff',
-    fontWeight: '700',
-    fontSize: 13,
-  },
-  healthResult: {
-    marginTop: 12,
-    padding: 10,
-    borderRadius: 10,
-  },
-  healthOk: {
-    backgroundColor: COLORS.successBg,
-  },
-  healthFail: {
-    backgroundColor: COLORS.dangerBg,
-  },
-  healthText: {
-    fontSize: 12,
-    fontWeight: '700',
-  },
-  healthOkText: {
-    color: COLORS.success,
-  },
-  healthFailText: {
-    color: COLORS.danger,
   },
   footerMeta: {
     textAlign: 'center',

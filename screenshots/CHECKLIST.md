@@ -10,5 +10,5 @@ Capture these screenshots on your Android smartphone (via Expo Go) or Android Em
 - [ ] **02_product_details.png** — Product details screen showing image, rating, stock count, price, description, and "Ajouter au panier" button.
 - [ ] **03_cart_screen.png** — Shopping cart screen with items, free-shipping progress bar, `+`/`-` quantity stepper, and total TTC.
 - [ ] **04_login_register.png** — Login / Registration screen authenticating against `POST /api/auth/login` or `/register`.
-- [ ] **05_profile_and_api_config.png** — Profile screen showing active JWT session (`GET /api/auth/me`) and successful `/api/health` connection check.
+- [ ] **05_profile_session.png** — Profile screen showing active JWT session (`GET /api/auth/me`) and account actions.
 - [ ] **06_add_product_jwt.png** — (Optional bonus) Creating a new product using JWT Bearer authentication (`POST /api/products`).

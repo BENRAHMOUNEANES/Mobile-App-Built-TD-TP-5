@@ -52,7 +52,6 @@ The mobile app communicates over HTTP/JSON with the existing **DzTech Store REST
 - **Shopping Cart (`CartScreen`):** Persistent local cart with `+`/`-` quantity steppers respecting stock limits, free-shipping progress bar (2,000 DA threshold), subtotal/shipping breakdown, and checkout validation.
 - **JWT Authentication (`LoginScreen` & `ProfileScreen`):** Full registration and login integration, persistent JWT storage in `AsyncStorage`, automatic `Authorization: Bearer <token>` header injection via Axios interceptors, and session verification.
 - **Protected Product Creation (`AddProductScreen`):** Authenticated users can insert new products into MongoDB, immediately visible on both mobile and web.
-- **Runtime Backend Switcher:** In the **Profil** tab, you can inspect, edit, and test (`/api/health`) the backend URL on the fly (e.g., switch between a local Wi-Fi IP and a hosted Render URL).
 
 ---
 
@@ -82,7 +81,7 @@ mobile app tp5/
 │   │   ├── LoginScreen.js           # Sign In / Sign Up screen
 │   │   ├── ProductDetailsScreen.js  # Single product view & details
 │   │   ├── ProductsScreen.js        # Main store catalog screen
-│   │   └── ProfileScreen.js         # Account management & Backend URL settings
+│   │   └── ProfileScreen.js         # User account & JWT session management
 │   └── services/
 │       └── api.js                   # Axios client, JWT interceptor & API calls
 ├── .env.example                     # EXPO_PUBLIC_API_URL template

@@ -69,7 +69,7 @@ function MainTabs() {
         name="ProfileTab"
         component={ProfileScreen}
         options={{
-          title: 'Compte & API',
+          title: 'Mon Compte',
           tabBarLabel: 'Profil',
         }}
       />
